@@ -81,9 +81,16 @@
       return b;
     });
 
+    // Size the viewport to the active card so short quotes don't sit in empty space.
+    const viewport = carousel.querySelector(".carousel-viewport");
+    const fit = () => { viewport.style.height = `${slides[index].offsetHeight}px`; };
+    if ("ResizeObserver" in window) new ResizeObserver(fit).observe(track);
+    else window.addEventListener("resize", fit);
+
     function go(i, announce = true) {
       index = (i + slides.length) % slides.length;
       track.style.transform = `translateX(-${index * 100}%)`;
+      fit();
       slides.forEach((s, n) => {
         const hidden = n !== index;
         s.setAttribute("aria-hidden", String(hidden));
